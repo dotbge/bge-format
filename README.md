@@ -29,10 +29,30 @@ single program.
 | Extension | `.bge` |
 | UTI | `com.dotbge.encrypted` |
 | Magic number | `BGE3` (`0x42 0x47 0x45 0x33`) |
-| Payload encryption | AES-256-GCM, chunked |
+| Payload encryption | AES-256-GCM, chunked (4 MiB default) |
 | Identity mode | RSA-4096, OAEP-SHA256 |
-| Password mode | PBKDF2-HMAC-SHA512 |
+| Password mode | PBKDF2-HMAC-SHA512 (NFC → UTF-8) |
 | Current version | 3.0 |
+
+## Try it in 10 seconds
+
+Inspect and decrypt a test vector right from your terminal using the open-source
+[`bge` CLI](https://github.com/dotbge/bge-cli) (macOS & Linux):
+
+```bash
+# Install on macOS via Homebrew (static Linux tarballs on GitHub Releases)
+brew install --cask dotbge/tap/bge
+
+# Inspect header metadata without a key
+bge inspect test-vectors/rsa-identity-basic/expected.bge
+
+# Decrypt the RSA test vector to stdout and compare byte-for-byte
+bge decrypt test-vectors/rsa-identity-basic/expected.bge \
+  -k test-vectors/rsa-identity-basic/bge-test-vector_DO-NOT-USE_private.pem -o -
+```
+
+See [`test-vectors/README.md`](test-vectors/README.md) for all reader and writer
+conformance vectors, or [dotbge.app/cli](https://dotbge.app/cli) for full CLI recipes.
 
 ## Implementing `.bge`
 
@@ -44,9 +64,18 @@ If you ship an implementation, open an issue and we will list it.
 
 ## Reference applications
 
-The official `dotbge` apps for iPhone and iPad (with macOS and a CLI in
-development) implement this format. They are a separate, independently licensed
-product — see **[dotbge.app](https://dotbge.app)**.
+The official **DotBGE** apps and CLI implement the `.bge` v3 format across desktop,
+mobile, and terminal — `.bge` files and `.bgekey` identity cards round-trip across
+every platform:
+
+| Platform | Implementation | Download & docs |
+|----------|----------------|-----------------|
+| **macOS** (13.0+, Apple Silicon & Intel) | Native Mac app (Finder Quick Actions, RAM-only preview, Vault) | [Mac App Store](https://apps.apple.com/app/id6767758765) · [dotbge.app/macos](https://dotbge.app/macos) |
+| **iOS & iPadOS** (17.6+) | Native iPhone & iPad app (Apple Universal Purchase with macOS) | [App Store](https://apps.apple.com/app/id6767758765) · [dotbge.app](https://dotbge.app) |
+| **Android** (8.0+) | Native Android app (in-memory preview, Keystore/StrongBox, Vault) | [Google Play](https://play.google.com/store/apps/details?id=com.dotbge.android) · [dotbge.app](https://dotbge.app) |
+| **macOS & Linux (CLI)** | `bge` command-line tool & AI agent skill | [`dotbge/bge-cli`](https://github.com/dotbge/bge-cli) · [dotbge.app/cli](https://dotbge.app/cli) |
+
+The GUI apps are a separate, independently licensed product — see **[dotbge.app](https://dotbge.app)**.
 
 ## License
 
@@ -56,4 +85,4 @@ terms.
 
 ---
 
-Maintained by [dotbge](https://dotbge.com).
+Maintained by [dotbge](https://dotbge.com) · Official apps at [dotbge.app](https://dotbge.app).
